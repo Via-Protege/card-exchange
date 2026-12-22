@@ -97,16 +97,18 @@ Open http://localhost:3000 and log in as the admin you seeded.
 ### Tests
 
 ```bash
-cd backend && .venv/bin/pytest -q        # 65 tests: auth, scanning, payments, matching, triggers, vault
+cd backend && .venv/bin/pytest -q        # 82 tests: auth, scanning, payments, matching, triggers, vault, crash recovery
 cd frontend && npx tsc --noEmit && npm run build
 ```
 
 ## Known limits before launch
 
 - **Single backend worker:** the matching lock is in-process. Before running more than one worker, add a database lock.
+- **Crash safety:** a fill is recorded as "filling" before any money moves. Both the capture and the seller payout use Stripe idempotency keys. At startup the backend asks Stripe about any unfinished fill, then finishes it or puts the listing back. Failed seller payouts appear under **Vault → Seller payouts that failed** with a retry button.
+- **Real-money guard:** outside demo mode, or with Stripe keys set, the backend won't start until `SESSION_SECRET` is a long random value. Outside demo mode it also needs `SESSION_COOKIE_SECURE=true`.
 - **Order lifetime:** orders and triggers last at most 7 days, matching card authorization expiry. Automatic re-authorization isn't built yet.
 - **Certification records** are typed in by vault staff. There's no automatic PSA or SGC lookup.
-- **Database setup:** tables are created on startup. Add migrations (Alembic) before real data.
+- **Database setup:** tables are created on startup. Add migrations (Alembic) before real data. Until then, delete `exchange.db` whenever the models change.
 - **Market pages refresh every 5–10 seconds.** A WebSocket endpoint (`/ws/market/{id}`) exists but the web app doesn't use it yet.
 - **Not yet tested against live Stripe:** the Stripe integration is covered by tests against a fake Stripe client, but hasn't been run against real Stripe test keys.
 

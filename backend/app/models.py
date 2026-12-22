@@ -98,6 +98,9 @@ class Order(Base):
     # open | filled | cancelled | expired | payment_failed
     payment_intent_id: Mapped[str | None] = mapped_column(String(64))
     trigger_id: Mapped[str | None] = mapped_column(String(32))
+    # Set on a buy order while a fill is in progress ("filling"), so a crash can be reconciled.
+    fill_order_id: Mapped[str | None] = mapped_column(String(32))
+    fill_price_cents: Mapped[int | None] = mapped_column(Integer)
     seq: Mapped[int] = mapped_column(Integer, default=0)  # time priority
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
@@ -131,6 +134,7 @@ class Trade(Base):
     price_cents: Mapped[int] = mapped_column(Integer)
     fee_cents: Mapped[int] = mapped_column(Integer)
     transfer_id: Mapped[str | None] = mapped_column(String(64))
+    payout_status: Mapped[str] = mapped_column(String(12), default="paid")  # paid | pending
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
 
 

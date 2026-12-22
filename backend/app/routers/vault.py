@@ -8,7 +8,7 @@ from ..db import get_session
 from ..deps import current_user
 from ..models import Item, User
 from ..services.catalog import item_out
-from ..services.matching import Exchange
+from ..services.matching import Exchange, OrderRejected
 from ..services.payments import get_gateway
 from ..services.vault import move, new_intake_code, put_in_vault
 
@@ -65,11 +65,10 @@ async def ship_out(item_id: str, user: User = Depends(current_user), s: AsyncSes
                    gw=Depends(get_gateway)):
     if settings.demo_mode:
         raise HTTPException(403, "Shipping out is available at launch. Demo ownership can't be shipped.")
-    item = await _owned(s, item_id, user)
-    if item.status != "in_vault":
-        raise HTTPException(409, "Only cards in the vault can be shipped out")
-    await Exchange(db.sessionmaker(), gw).release_item(item.id)  # off the market first
+    try:  # ownership and status are checked under the market lock, so a sale can't slip in between
+        item = await Exchange(db.sessionmaker(), gw).ship_out(user.id, item_id)
+    except OrderRejected as e:
+        raise HTTPException(e.status, e.detail) from e
+    item = await s.get(Item, item.id)
     await s.refresh(item)
-    move(s, item, "shipping_out", user.id, "ship_out_requested")
-    await s.commit()
     return item_out(item)

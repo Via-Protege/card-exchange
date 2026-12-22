@@ -33,7 +33,7 @@ class StubGrader:
         return self._predict
 
     async def verify_intake(self, seller, vault, original):
-        self.calls.append(("verify_intake",))
+        self.calls.append(("verify_intake", original))
         if self.error:
             raise self.error
         return self._intake

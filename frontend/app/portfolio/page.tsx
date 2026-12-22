@@ -48,7 +48,7 @@ export default function Portfolio() {
                     {i.status === "not_in_vault" && user?.is_admin && <button className="btn small" onClick={() => act("/vault/intake", "Mail-in requested. Use the intake code on the package.", "POST", { item_id: i.id })}>Send to vault</button>}
                     {i.status === "not_in_vault" && !user?.is_admin && <span className="muted">Mail-in opens at launch</span>}
                     {i.status === "awaiting_seller" && (<>
-                      <p className="muted">Vault grade {i.grade}. Decide by {new Date(i.decision_due).toLocaleDateString()}.</p>
+                      <p className="muted">Vault check: Dorothy estimate · PSA scale {i.grade}. Decide by {new Date(i.decision_due).toLocaleDateString()}.</p>
                       <button className="btn small" onClick={() => act(`/vault/${i.id}/accept`, "Accepted. Your card is in the vault.")}>Accept grade</button>{" "}
                       <button className="btn small ghost" onClick={() => act(`/vault/${i.id}/return`, "Return requested.")}>Return it</button></>)}
                     {i.status === "in_vault" && i.class_id && <Link className="btn small" href={`/market/${i.class_id}`}>Sell</Link>}

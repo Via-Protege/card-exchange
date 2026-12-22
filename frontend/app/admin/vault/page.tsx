@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Alert } from "@/components/Alert";
-import { api, STATUS_LABEL } from "@/lib/api";
+import { api, money, STATUS_LABEL } from "@/lib/api";
 
 function Result({ r }: { r: any }) {
   if (!r) return null;
@@ -19,9 +19,16 @@ function Result({ r }: { r: any }) {
 
 export default function VaultAdmin() {
   const [queue, setQueue] = useState<any[]>([]);
+  const [payouts, setPayouts] = useState<any[]>([]);
   const [msg, setMsg] = useState<{ error?: string; ok?: string }>({});
   const [busy, setBusy] = useState(false);
-  const load = useCallback(() => api("/admin/vault/queue").then(setQueue).catch((e) => setMsg({ error: e.message })), []);
+  const load = useCallback(() => Promise.all([api("/admin/vault/queue"), api("/admin/payouts")])
+    .then(([q, p]) => { setQueue(q); setPayouts(p); }).catch((e) => setMsg({ error: e.message })), []);
+
+  async function retry(id: string) {
+    try { await api(`/admin/payouts/${id}/retry`, { method: "POST" }); setMsg({ ok: "Seller paid." }); load(); }
+    catch (e) { setMsg({ error: (e as Error).message }); }
+  }
   useEffect(() => { load(); }, [load]);
 
   async function checkin(e: React.FormEvent<HTMLFormElement>) {
@@ -82,6 +89,14 @@ export default function VaultAdmin() {
               </tr>))}
           </tbody></table>)}
       </div>
+      {payouts.length > 0 && (
+        <div className="card table-wrap"><h2>Seller payouts that failed</h2>
+          <p className="muted">The buyer paid but Stripe didn&apos;t send the seller their share. Retry once the seller&apos;s Stripe account is fixed.</p>
+          <table><thead><tr><th>When</th><th>Owed</th><th></th></tr></thead><tbody>
+            {payouts.map((p) => (<tr key={p.trade_id}><td>{new Date(p.at).toLocaleString()}</td><td>{money(p.amount_cents)}</td>
+              <td><button className="btn small" onClick={() => retry(p.trade_id)}>Retry payout</button></td></tr>))}
+          </tbody></table>
+        </div>)}
       <div className="card"><h2>Demo beta</h2><p className="muted">Between test rounds, return every card to its original owner and clear the market.</p>
         <button className="btn ghost" onClick={reset}>Reset demo</button></div>
     </>

@@ -55,7 +55,7 @@ async def test_raw_card_full_flow_to_in_vault(grader, make_client):
     code = r.json()["intake_code"]
     r = await checkin(admin, code)
     assert r.status_code == 200 and r.json()["status"] == "pending_review"
-    assert ("verify_intake",) in grader.calls
+    assert any(c[0] == "verify_intake" for c in grader.calls)
     queue = (await admin.get("/admin/vault/queue")).json()
     assert [i["id"] for i in queue] == [item]
     r = await admin.post(f"/admin/vault/{item}/decision", json={"decision": "approve"})
@@ -183,3 +183,21 @@ async def test_demo_reset_returns_cards_and_releases_auths(grader, make_client, 
     assert (await get(Item, items[0])).owner_id == owner["id"]
     open_pi = [k for k, v in gw.intents.items() if v["amount"] in (4000, 3000)]
     assert open_pi and all(gw.intents[k]["status"] == "canceled" for k in open_pi)
+
+
+async def test_checkin_sends_dorothy_only_structured_original(grader, make_client):
+    """I8: free text from the seller's scan (reasons, hint echoes) never goes back into Dorothy's prompt."""
+    admin, _ = await make_client("owner@x.com", admin=True)
+    item = await owned_item(admin)
+    code = (await admin.post("/vault/intake", json={"item_id": item})).json()["intake_code"]
+    await checkin(admin, code)
+    original = next(c[1] for c in grader.calls if c[0] == "verify_intake")
+    assert set(original) == {"card", "psa", "sgc"}
+    assert set(original["psa"]) == {"grade"} and "reasons" not in str(original)
+
+
+async def test_portfolio_never_shows_a_bare_vault_grade():
+    """Anti-goal: every grade shown carries its label. (Checked in the frontend source.)"""
+    from pathlib import Path
+    src = (Path(__file__).parents[2] / "frontend/app/portfolio/page.tsx").read_text()
+    assert "Vault grade {i.grade}" not in src

@@ -10,7 +10,9 @@ from ..db import get_session
 from ..deps import admin_user
 from ..models import CustodyEvent, Item, Order, Trade, Trigger, User
 from ..services.catalog import item_out
+from .. import db
 from ..services.grading import GradingUnavailable, get_grading_client
+from ..services.matching import Exchange, OrderRejected, all_market_locks
 from ..services.payments import get_gateway
 from ..services.storage import load_image, read_image, save_image
 from ..services.vault import decision_deadline, move, put_in_vault, sweep_decisions
@@ -19,6 +21,16 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 
 PSA_SCALE = {x / 2 for x in range(2, 18)} | {9.0, 10.0}
 SGC_SCALE = {x / 2 for x in range(2, 20)} | {10.0}
+
+
+def structured_original(item: Item) -> dict:
+    """Only identity and grades go back to Dorothy: never free text that came from a seller's scan."""
+    p = item.prediction or {}
+    c = item.card
+    return {"card": {"name": c.name, "set_name": c.set_name, "year": c.year, "number": c.number,
+                     "variant": c.variant, "category": c.category},
+            "psa": {"grade": (p.get("psa") or {}).get("grade")},
+            "sgc": {"grade": (p.get("sgc") or {}).get("grade")}}
 
 
 @router.get("/vault/queue")
@@ -54,9 +66,12 @@ async def checkin(intake_code: str = Form(...), front: UploadFile = File(...), b
             item.cert_number, item.basis, item.final_grade = record["cert_number"], cert_company, cert_grade
         else:
             seller = (load_image(item.photos["front"]), load_image(item.photos["back"]))
-            result = await grader.verify_intake(seller, (f, b), item.prediction)
+            result = await grader.verify_intake(seller, (f, b), structured_original(item))
             if result.get("status") == "ok":
-                item.final_grade = float(result["psa"]["grade"])
+                psa = (result.get("psa") or {}).get("grade")
+                if psa is None:
+                    raise HTTPException(502, "Dorothy's check-in answer was incomplete. Please check the card in again.")
+                item.final_grade = float(psa)
     except GradingUnavailable as e:
         raise HTTPException(502, "Dorothy's grading service is unavailable. Please try again shortly.") from e
     item.intake_result = result | {"kind": "slab" if slab else "raw"}
@@ -123,12 +138,41 @@ async def shipped(item_id: str, body: ShippedIn, admin: User = Depends(admin_use
 async def demo_reset(admin: User = Depends(admin_user), s: AsyncSession = Depends(get_session), gw=Depends(get_gateway)):
     if not settings.demo_mode:
         raise HTTPException(403, "Reset is only available in the demo beta")
+    async with all_market_locks():  # no trade can be mid-flight while the market is cleared
+        return await _reset(admin, s, gw)
+
+
+@router.get("/payouts")
+async def pending_payouts(admin: User = Depends(admin_user), s: AsyncSession = Depends(get_session)):
+    trades = (await s.scalars(select(Trade).where(Trade.payout_status == "pending").order_by(Trade.created_at))).all()
+    return [{"trade_id": t.id, "seller_id": t.seller_id, "amount_cents": t.price_cents - t.fee_cents,
+             "price_cents": t.price_cents, "at": t.created_at.isoformat()} for t in trades]
+
+
+@router.post("/payouts/{trade_id}/retry")
+async def retry_payout(trade_id: str, admin: User = Depends(admin_user), gw=Depends(get_gateway)):
+    try:
+        t = await Exchange(db.sessionmaker(), gw).retry_payout(trade_id)
+    except OrderRejected as e:
+        raise HTTPException(e.status, e.detail) from e
+    return {"trade_id": t.id, "payout_status": t.payout_status, "transfer_id": t.transfer_id}
+
+
+async def _release(gw, pi: str) -> None:
+    try:
+        await gw.cancel(pi)
+    except Exception:  # noqa: BLE001 - an outage must not block the reset; holds lapse within 7 days
+        import logging
+        logging.getLogger("exchange").error("reset could not release authorization %s", pi)
+
+
+async def _reset(admin: User, s: AsyncSession, gw) -> dict:
     for o in (await s.scalars(select(Order).where(Order.status == "open", Order.side == "buy"))).all():
         if o.payment_intent_id:
-            await gw.cancel(o.payment_intent_id)
+            await _release(gw, o.payment_intent_id)
     for t in (await s.scalars(select(Trigger).where(Trigger.status == "armed"))).all():
         if t.payment_intent_id:
-            await gw.cancel(t.payment_intent_id)
+            await _release(gw, t.payment_intent_id)
     returned = 0
     for item in (await s.scalars(select(Item).where(Item.owner_id != Item.original_owner_id))).all():
         s.add(CustodyEvent(item_id=item.id, event="demo_reset", actor_id=admin.id,
