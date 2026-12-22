@@ -6,7 +6,7 @@ export default function Home() {
       <section className="hero">
         <h1>Trade cards like an exchange.</h1>
         <p>
-          Sports cards and Pokémon, kept safe in the Via Protego vault and graded by Dorothy on the PSA and SGC scales.
+          Sports cards and Pokémon, kept safe in the Storm Cellar Security vault and graded by Dorothy on the PSA and SGC scales.
           Live prices, buy and sell limits, price triggers and auto-buy. Trades settle instantly because the card
           never leaves the vault.
         </p>

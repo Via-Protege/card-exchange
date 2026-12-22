@@ -29,7 +29,7 @@ def move(s: AsyncSession, item: Item, to: str, actor_id: str | None, event: str,
 
 def new_intake_code() -> str:
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no look-alikes
-    return "VP-" + "".join(secrets.choice(alphabet) for _ in range(6))
+    return "SC-" + "".join(secrets.choice(alphabet) for _ in range(6))
 
 
 async def put_in_vault(s: AsyncSession, item: Item, basis: str, grade: float, actor_id: str | None) -> None:

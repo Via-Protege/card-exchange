@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Via Protego Card Exchange",
+  title: "Storm Cellar Security Card Exchange",
   description: "Trade graded sports and Pokémon cards, backed by a vault and graded by Dorothy.",
 };
 

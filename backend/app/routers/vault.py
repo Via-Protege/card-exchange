@@ -31,13 +31,13 @@ class IntakeIn(BaseModel):
 @router.post("/intake")
 async def request_intake(body: IntakeIn, user: User = Depends(current_user), s: AsyncSession = Depends(get_session)):
     if settings.demo_mode and not user.is_admin:
-        raise HTTPException(403, "Mail-in opens at launch. During the demo beta only Via Protego's own cards are vaulted.")
+        raise HTTPException(403, "Mail-in opens at launch. During the demo beta only Storm Cellar Security's own cards are vaulted.")
     item = await _owned(s, body.item_id, user)
     move(s, item, "in_transit", user.id, "mail_in_requested")
     item.intake_code = new_intake_code()
     await s.commit()
     return item_out(item) | {"instructions": "Write the intake code on a note inside the package, and mail the "
-                                             "card in a toploader and a rigid mailer to the Via Protego vault."}
+                                             "card in a toploader and a rigid mailer to the Storm Cellar Security vault."}
 
 
 @router.post("/{item_id}/accept")

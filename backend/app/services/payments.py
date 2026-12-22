@@ -1,6 +1,6 @@
 """Payments: Stripe Connect in manual-capture mode, or an in-memory fake for keyless demos and tests.
 
-Money is never held by Via Protego: a buy order is a Stripe authorization capped at the order's
+Money is never held by Storm Cellar Security: a buy order is a Stripe authorization capped at the order's
 maximum price; a fill captures the fill price and transfers the seller's share.
 """
 import asyncio

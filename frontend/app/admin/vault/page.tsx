@@ -59,7 +59,7 @@ export default function VaultAdmin() {
       <form className="card" onSubmit={checkin}>
         <h2>Check in a card</h2>
         <div className="row">
-          <div><label htmlFor="intake_code">Intake code</label><input id="intake_code" name="intake_code" required placeholder="VP-XXXXXX" /></div>
+          <div><label htmlFor="intake_code">Intake code</label><input id="intake_code" name="intake_code" required placeholder="SC-XXXXXX" /></div>
           <div><label htmlFor="vf">Front (light box)</label><input id="vf" name="front" type="file" accept="image/jpeg,image/png" required /></div>
           <div><label htmlFor="vb">Back (light box)</label><input id="vb" name="back" type="file" accept="image/jpeg,image/png" required /></div>
         </div>
