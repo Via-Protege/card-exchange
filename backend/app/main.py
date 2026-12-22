@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import db
 from .config import settings
-from .routers import auth, cards, market, payments
+from .routers import admin, auth, cards, market, payments, vault
 
 
 def create_app() -> FastAPI:
@@ -23,6 +23,8 @@ def create_app() -> FastAPI:
     app.include_router(payments.router)
     app.include_router(market.router)
     app.include_router(market.ws_router)
+    app.include_router(vault.router)
+    app.include_router(admin.router)
 
     @app.get("/health")
     async def health():
