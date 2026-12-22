@@ -1,0 +1,14 @@
+.superpowers/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db
+uploads/
+.env
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.pytest_cache/

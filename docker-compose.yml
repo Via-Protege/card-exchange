@@ -1,0 +1,37 @@
+# Demo beta stack. Expects dorothy-guardian-core checked out next to this repo:
+#   ~/card-exchange  and  ~/dorothy-guardian-core
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: exchange
+      POSTGRES_PASSWORD: exchange
+      POSTGRES_DB: exchange
+    volumes: [dbdata:/var/lib/postgresql/data]
+
+  dorothy:
+    build: ../dorothy-guardian-core/backend
+    env_file: [../dorothy-guardian-core/backend/.env]
+    volumes:
+      - ../dorothy-guardian-core/system-prompt.md:/app/system-prompt.md:ro
+      - ../dorothy-guardian-core/knowledge:/app/knowledge:ro
+
+  backend:
+    build: ./backend
+    env_file: [./backend/.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://exchange:exchange@db:5432/exchange
+      DOROTHY_URL: http://dorothy:8000
+      UPLOAD_DIR: /data/uploads
+    volumes: [uploads:/data/uploads]
+    depends_on: [db, dorothy]
+    ports: ["8001:8001"]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["3000:3000"]
+
+volumes:
+  dbdata:
+  uploads:
