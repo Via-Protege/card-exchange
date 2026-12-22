@@ -149,3 +149,15 @@ class ProcessedEvent(Base):
     __tablename__ = "processed_events"
     id: Mapped[str] = mapped_column(String(80), primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Scan(Base):
+    """A Dorothy prediction waiting for the user to confirm and add the card."""
+    __tablename__ = "scans"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    category: Mapped[str] = mapped_column(String(16))
+    prediction: Mapped[dict] = mapped_column(JSON)
+    photos: Mapped[dict] = mapped_column(JSON)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

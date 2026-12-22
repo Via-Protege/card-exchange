@@ -7,7 +7,7 @@ COOKIE = "cx_session"
 
 
 def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode()[:72], bcrypt.gensalt()).decode()
+    return bcrypt.hashpw(password.encode()[:72], bcrypt.gensalt(settings.bcrypt_rounds)).decode()
 
 
 def verify_password(password: str, hashed: str) -> bool:

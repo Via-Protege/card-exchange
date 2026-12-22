@@ -10,6 +10,7 @@ from app.main import create_app
 async def database(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
     monkeypatch.setattr(settings, "demo_mode", True)
+    monkeypatch.setattr(settings, "bcrypt_rounds", 4)
     await db.configure(f"sqlite+aiosqlite:///{tmp_path / 'test.db'}")
     yield
     await db.dispose()

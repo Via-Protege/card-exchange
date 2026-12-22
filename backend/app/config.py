@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     stripe_publishable_key: str = ""
     stripe_webhook_secret: str = ""
 
+    bcrypt_rounds: int = 12
     upload_dir: str = "./uploads"
     max_image_bytes: int = 10 * 1024 * 1024
     platform_fee_bps: int = 300  # 3%, paid by the seller

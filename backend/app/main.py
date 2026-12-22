@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import db
 from .config import settings
-from .routers import auth
+from .routers import auth, cards
 
 
 def create_app() -> FastAPI:
@@ -19,6 +19,7 @@ def create_app() -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins_list, allow_credentials=True,
                        allow_methods=["*"], allow_headers=["*"])
     app.include_router(auth.router)
+    app.include_router(cards.router)
 
     @app.get("/health")
     async def health():
