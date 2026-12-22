@@ -26,7 +26,7 @@ Browser / phone ──> card-exchange frontend (Next.js)
 ```
 
 - **This repo:** the exchange: accounts, catalog, listings, order matching, the ownership ledger, vault operations and Stripe Connect.
-- **[dorothy-guardian-core](https://github.com/Via-Protego/dorothy-guardian-core):** the grading service (`/grading/predict`, `/grading/verify-intake`, `/grading/verify-slab`). See its [`docs/grading-service.md`](https://github.com/Via-Protego/dorothy-guardian-core/blob/main/docs/grading-service.md).
+- **[dorothy-guardian-core](https://github.com/Storm-Cellar-Security/dorothy-guardian-core):** the grading service (`/grading/predict`, `/grading/verify-intake`, `/grading/verify-slab`). See its [`docs/grading-service.md`](https://github.com/Storm-Cellar-Security/dorothy-guardian-core/blob/main/docs/grading-service.md).
 - **Stack:** Python FastAPI, SQLAlchemy and PostgreSQL; Next.js and React; Docker Compose. AI runs through OpenRouter (`openai/gpt-6-luna`).
 - **Payments:** Stripe Connect. Buyer funds stay with Stripe and are never held by Storm Cellar Security. Each buy order is backed by a card authorization capped at the order's maximum price, so auto-buy can never spend more than the buyer approved. Sellers pay a 3% fee; buyers pay the listed price.
 
@@ -34,7 +34,7 @@ Browser / phone ──> card-exchange frontend (Next.js)
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | **Dorothy grading service:** PSA/SGC estimates, vault intake checks, slab checks, accuracy benchmark | ✅ Done ([dorothy-guardian-core #17](https://github.com/Via-Protego/dorothy-guardian-core/pull/17)) |
+| 1 | **Dorothy grading service:** PSA/SGC estimates, vault intake checks, slab checks, accuracy benchmark | ✅ Done ([dorothy-guardian-core #17](https://github.com/Storm-Cellar-Security/dorothy-guardian-core/pull/17)) |
 | 2 | **Exchange basics:** accounts, scanning, card catalog, portfolio, live price charts | ✅ Built |
 | 3 | **Trading with Stripe:** order books, limits, price triggers, auto-buy, seller payouts (test mode) | ✅ Built |
 | 4 | **Vault operations:** mail-in, check-in, certification checks, accept-or-return, ship-out | ✅ Built |

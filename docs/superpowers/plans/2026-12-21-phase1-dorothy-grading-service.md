@@ -313,7 +313,7 @@ git commit -m "Add grading schemas enforcing PSA and SGC scales, plus pytest in 
 
 ```bash
 git push -u origin grading-service
-gh pr create --repo Via-Protego/dorothy-guardian-core --base openrouter-migration --head grading-service \
+gh pr create --repo Storm-Cellar-Security/dorothy-guardian-core --base openrouter-migration --head grading-service \
   --title "Add PSA/SGC grading service for the card exchange"
 ```
 
