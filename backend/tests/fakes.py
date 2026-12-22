@@ -43,3 +43,35 @@ class StubGrader:
         if self.error:
             raise self.error
         return self._slab
+
+
+async def make_user(email, payment_method="pm_fake_visa", seller=True, admin=False):
+    from app import db
+    from app.models import User
+    async with db.sessionmaker()() as s:
+        u = User(email=email, password_hash="x", is_admin=admin, stripe_customer_id=f"cus_{email}",
+                 stripe_payment_method=payment_method, stripe_account_id=f"acct_{email}" if seller else None)
+        s.add(u)
+        await s.commit()
+        return u.id
+
+
+async def vaulted_item(owner_id, basis="PSA", grade=9.0, name="Charizard"):
+    """A card already checked into the vault and tradable. Returns (item_id, class_id)."""
+    from app import db
+    from app.models import Item
+    from app.services.catalog import class_for, upsert_card
+    async with db.sessionmaker()() as s:
+        card = await upsert_card(s, "pokemon", name, "Base Set", 1999, "4/102", "Holo")
+        tc = await class_for(s, card.id, basis, grade, create=True)
+        item = Item(owner_id=owner_id, original_owner_id=owner_id, card_id=card.id, basis=basis, grade=grade,
+                    final_grade=grade, class_id=tc.id, status="in_vault")
+        s.add(item)
+        await s.commit()
+        return item.id, tc.id
+
+
+async def get(model, id_):
+    from app import db
+    async with db.sessionmaker()() as s:
+        return await s.get(model, id_)
