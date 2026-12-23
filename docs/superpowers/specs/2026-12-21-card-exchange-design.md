@@ -209,7 +209,7 @@ The trigger price is the last exchange trade, so external prices can't trigger r
 - **Vault operator:** the owner, at their location (owner).
 - **Platform fee:** 3%, paid by the seller (owner).
 - **Price data budget:** not answered. Claude's call: the beta starts with free sources only. That means exchange trade prices plus raw Pokémon prices from a public card database. PriceCharting's paid API (graded prices) plugs in through the `PriceSource` interface when the owner decides to subscribe. In a demo beta with the owner's own cards, an external graded reference is helpful but not essential.
-- **Repo:** private `card-exchange` under the Storm-Cellar-Security GitHub organization (Claude's call).
+- **Repo:** private `card-exchange` under the Via-Protege GitHub organization (Claude's call).
 - **Return fee:** none in the beta (Claude's call).
 
 **Before going live (not needed for the demo beta):** vault insurance for customer cards, a mailing address for mail-in, Stripe live-mode review, and terms of service covering custody and estimated grades.

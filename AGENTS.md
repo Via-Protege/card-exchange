@@ -15,7 +15,7 @@ This repo is a trading-card exchange (FastAPI backend, Next.js frontend). It bel
 - Defensive work only. Never scan or test a system without its owner's documented permission.
 - Never commit passwords, API keys, `.env` files or personal data.
 - Never invent clients, prices, reviews, certifications or statistics.
-- The GitHub organization is `github.com/Storm-Cellar-Security`.
+- The GitHub organization is `github.com/Via-Protege`.
 - Demo mode only: no real money. Never hold customer funds; payments stay with Stripe.
 
 ## Tests
