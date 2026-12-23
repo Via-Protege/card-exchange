@@ -10,7 +10,7 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-inner">
-        <Link href="/" className="brand">Via Protego <span>Card Exchange</span></Link>
+        <Link href="/" className="brand">Via-Protege <span>Card Exchange</span></Link>
         <nav>
           {user && (
             <>

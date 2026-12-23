@@ -1,13 +1,13 @@
 # Card Exchange
 
-A trading-card exchange from **Via Protego LLC** for sports cards and Pokémon, built to trade like a cryptocurrency exchange: live prices, order books, buy/sell limits, high/low price triggers and automatic purchases. It's backed by a physical vault and graded by **Dorothy**, Via Protego's AI.
+A trading-card exchange from **Via-Protege** for sports cards and Pokémon, built to trade like a cryptocurrency exchange: live prices, order books, buy/sell limits, high/low price triggers and automatic purchases. It's backed by a physical vault and graded by **Dorothy**, Via-Protege's AI.
 
 > **Status: demo beta ready to run.** All four phases are built: Dorothy's grading service, and the exchange's scanning, portfolio, market, trading and vault. It runs in **demo mode**: Stripe test mode (or a built-in fake), with no real money. It hasn't been deployed or tested against live Stripe yet.
 
 ## How it works
 
 1. **Scan.** Photograph the front and back of a card. Dorothy identifies it and estimates its grade on both the **PSA** and **SGC** scales, with centering, corners, edges and surface scores and plain-language reasons.
-2. **Vault.** Cards are mailed to the Via Protego vault. At check-in, Dorothy compares the card to the seller's photos, flags possible counterfeits or alterations for a person to review, and sets the final grade. Slabbed PSA and SGC cards are verified against their certification records.
+2. **Vault.** Cards are mailed to the Via-Protege vault. At check-in, Dorothy compares the card to the seller's photos, flags possible counterfeits or alterations for a person to review, and sets the final grade. Slabbed PSA and SGC cards are verified against their certification records.
 3. **Trade.** Vaulted cards trade instantly. Each card, grading company and grade has its own order book and live price chart. Ownership changes hands; the card stays safe in the vault.
 4. **Ship out.** Owners can ask for a card to be shipped to them at any time.
 
@@ -26,15 +26,15 @@ Browser / phone ──> card-exchange frontend (Next.js)
 ```
 
 - **This repo:** the exchange: accounts, catalog, listings, order matching, the ownership ledger, vault operations and Stripe Connect.
-- **[dorothy-guardian-core](https://github.com/Via-Protego/dorothy-guardian-core):** the grading service (`/grading/predict`, `/grading/verify-intake`, `/grading/verify-slab`). See its [`docs/grading-service.md`](https://github.com/Via-Protego/dorothy-guardian-core/blob/main/docs/grading-service.md).
+- **[dorothy-guardian-core](https://github.com/Via-Protege/dorothy-guardian-core):** the grading service (`/grading/predict`, `/grading/verify-intake`, `/grading/verify-slab`). See its [`docs/grading-service.md`](https://github.com/Via-Protege/dorothy-guardian-core/blob/main/docs/grading-service.md).
 - **Stack:** Python FastAPI, SQLAlchemy and PostgreSQL; Next.js and React; Docker Compose. AI runs through OpenRouter (`openai/gpt-6-luna`).
-- **Payments:** Stripe Connect. Buyer funds stay with Stripe and are never held by Via Protego. Each buy order is backed by a card authorization capped at the order's maximum price, so auto-buy can never spend more than the buyer approved. Sellers pay a 3% fee; buyers pay the listed price.
+- **Payments:** Stripe Connect. Buyer funds stay with Stripe and are never held by Via-Protege. Each buy order is backed by a card authorization capped at the order's maximum price, so auto-buy can never spend more than the buyer approved. Sellers pay a 3% fee; buyers pay the listed price.
 
 ## Roadmap
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | **Dorothy grading service:** PSA/SGC estimates, vault intake checks, slab checks, accuracy benchmark | ✅ Done ([dorothy-guardian-core #17](https://github.com/Via-Protego/dorothy-guardian-core/pull/17)) |
+| 1 | **Dorothy grading service:** PSA/SGC estimates, vault intake checks, slab checks, accuracy benchmark | ✅ Done ([dorothy-guardian-core #17](https://github.com/Via-Protege/dorothy-guardian-core/pull/17)) |
 | 2 | **Exchange basics:** accounts, scanning, card catalog, portfolio, live price charts | ✅ Built |
 | 3 | **Trading with Stripe:** order books, limits, price triggers, auto-buy, seller payouts (test mode) | ✅ Built |
 | 4 | **Vault operations:** mail-in, check-in, certification checks, accept-or-return, ship-out | ✅ Built |
@@ -44,7 +44,7 @@ Before Dorothy's grades are relied on for trading, her accuracy is measured agai
 ## Demo beta
 
 - **Test money only:** Stripe test mode, no real charges or payouts.
-- **The owner's cards only:** only Via Protego's own cards are in the vault. Testers buy and trade them with test money.
+- **The owner's cards only:** only Via-Protege's own cards are in the vault. Testers buy and trade them with test money.
 - **No mail-in or ship-out:** demo ownership never becomes a claim on a physical card.
 - **Admin reset:** returns every card to the owner between test rounds.
 
@@ -66,7 +66,7 @@ The backend falls back to a clearly labelled sample grade when `DOROTHY_URL` is 
 cd backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env              # then set DOROTHY_URL= (empty) for the sample grader
-.venv/bin/python -m app.seed you@viaprotego.com 'a-long-password' tester@example.com
+.venv/bin/python -m app.seed you@your-domain.com 'a-long-password' tester@example.com
 .venv/bin/uvicorn app.main:app --port 8001
 
 # Frontend (port 3000), in a second terminal
@@ -114,4 +114,4 @@ cd frontend && npx tsc --noEmit && npm run build
 
 ---
 
-Via Protego LLC · The Way of Protection.
+Via-Protege · We Are The Path.

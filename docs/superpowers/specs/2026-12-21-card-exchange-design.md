@@ -8,7 +8,7 @@
 
 A real-money exchange for graded and gradable trading cards (sports and Pokémon) that trades like a cryptocurrency exchange: live prices, order books, buy/sell limits, high/low price triggers, and automatic purchases.
 
-Dorothy, Via Protego's AI, is the grading brain. It predicts PSA and SGC grades from photos and verifies cards when they physically arrive. That gives buyers a grade they can trust on cards they never see in person.
+Dorothy, Via-Protege's AI, is the grading brain. It predicts PSA and SGC grades from photos and verifies cards when they physically arrive. That gives buyers a grade they can trust on cards they never see in person.
 
 Cards live in a **vault**. Once a card has been checked in, trades only change who owns it, so they settle instantly. Cards ship out only when an owner asks.
 
@@ -36,7 +36,7 @@ The beta is a **demo beta** on **Stripe in test mode** (see §8.7). The design m
 ## 4. Anti-goals (failure even if it "works")
 
 - **Presenting a Dorothy estimate as a PSA or SGC grade.** Every raw-card grade must read "Dorothy estimate, PSA scale" (or SGC). Never just "PSA 9". Using PSA or SGC names or logos beyond describing a slab's real certification is out.
-- **The platform holding customer money itself.** Funds sit with Stripe, never in a Via Protego bank account or an internal cash ledger. This avoids money-transmitter licensing.
+- **The platform holding customer money itself.** Funds sit with Stripe, never in a Via-Protege bank account or an internal cash ledger. This avoids money-transmitter licensing.
 - **A trade settling on a card that isn't physically in the vault.**
 - **Auto-buy spending money the buyer didn't authorize.** Every automatic purchase must be covered by an explicit, capped authorization the buyer gave.
 - **A grading or trading bug that weakens Dorothy's security product.** They are separate apps with separate data.
@@ -209,7 +209,7 @@ The trigger price is the last exchange trade, so external prices can't trigger r
 - **Vault operator:** the owner, at their location (owner).
 - **Platform fee:** 3%, paid by the seller (owner).
 - **Price data budget:** not answered. Claude's call: the beta starts with free sources only. That means exchange trade prices plus raw Pokémon prices from a public card database. PriceCharting's paid API (graded prices) plugs in through the `PriceSource` interface when the owner decides to subscribe. In a demo beta with the owner's own cards, an external graded reference is helpful but not essential.
-- **Repo:** private `card-exchange` under the Via-Protego GitHub organization (Claude's call).
+- **Repo:** private `card-exchange` under the Via-Protege GitHub organization (Claude's call).
 - **Return fee:** none in the beta (Claude's call).
 
 **Before going live (not needed for the demo beta):** vault insurance for customer cards, a mailing address for mail-in, Stripe live-mode review, and terms of service covering custody and estimated grades.
