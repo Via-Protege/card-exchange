@@ -49,7 +49,7 @@ export default function Account() {
         <div className="grid2">
           <div className="card"><h2>Paying for cards</h2>
             <p>{status.has_payment_method ? "A card is on file." : "Add a card to place buy orders and auto-buys."}</p>
-            <p className="muted">Each buy order puts a hold on your card for its maximum price. You&apos;re only charged when it fills, and only the fill price. Storm Cellar Security never holds your money.</p>
+            <p className="muted">Each buy order puts a hold on your card for its maximum price. You&apos;re only charged when it fills, and only the fill price. Via-Protege never holds your money.</p>
             <div ref={mountRef} />
             {stripeForm ? <button className="btn gold" onClick={confirmCard}>Save card</button>
               : <button className="btn" onClick={addCard}>{status.has_payment_method ? "Replace card" : "Add card"}</button>}

@@ -1,13 +1,14 @@
-# Storm Cellar Security: project rules
+# Via-Protege: project rules
 
-This repo is a trading-card exchange (FastAPI backend, Next.js frontend). It belongs to Storm Cellar Security (formerly Via Protego), a defensive cybersecurity business in the Tri-Cities, Washington.
+This repo is a trading-card exchange (FastAPI backend, Next.js frontend). It belongs to Via-Protege (formerly Storm Cellar Security, and before that Via Protego), a defensive cybersecurity business in the Tri-Cities, Washington.
 
 ## Brand
-- Write the name as "Storm Cellar Security", without "LLC".
-- Use `storm-cellar-security` for file and package names, and `stormcellarsecurity.com` for the domain.
-- Tagline: "A safe place when things get stormy."
+- Write the name as "Via-Protege", without "LLC".
+- Use `via-protege` for file and package names. No domain has been chosen yet, so don't invent one.
+- Tagline: "We Are The Path."
 - The AI guide keeps the name DOROTHY. She never pretends to be human.
-- Colors: charcoal `#1C1C1E`, steel `#8E9BAE`, gold `#D4AF37`, off-white `#F5F2EA`.
+- Monogram: VP.
+- Colors: gold `#D4AF37`, deep purple `#4B1D78`, light purple `#B794E8` (purple text on dark), night `#0D0814`, off-white `#F5F2EA`.
 - Tone: calm and plain-spoken. No fear tactics and no "military-grade" clichés.
 
 ## Rules

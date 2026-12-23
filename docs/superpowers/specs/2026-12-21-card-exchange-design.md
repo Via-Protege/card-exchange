@@ -8,7 +8,7 @@
 
 A real-money exchange for graded and gradable trading cards (sports and Pokémon) that trades like a cryptocurrency exchange: live prices, order books, buy/sell limits, high/low price triggers, and automatic purchases.
 
-Dorothy, Storm Cellar Security's AI, is the grading brain. It predicts PSA and SGC grades from photos and verifies cards when they physically arrive. That gives buyers a grade they can trust on cards they never see in person.
+Dorothy, Via-Protege's AI, is the grading brain. It predicts PSA and SGC grades from photos and verifies cards when they physically arrive. That gives buyers a grade they can trust on cards they never see in person.
 
 Cards live in a **vault**. Once a card has been checked in, trades only change who owns it, so they settle instantly. Cards ship out only when an owner asks.
 
@@ -36,7 +36,7 @@ The beta is a **demo beta** on **Stripe in test mode** (see §8.7). The design m
 ## 4. Anti-goals (failure even if it "works")
 
 - **Presenting a Dorothy estimate as a PSA or SGC grade.** Every raw-card grade must read "Dorothy estimate, PSA scale" (or SGC). Never just "PSA 9". Using PSA or SGC names or logos beyond describing a slab's real certification is out.
-- **The platform holding customer money itself.** Funds sit with Stripe, never in a Storm Cellar Security bank account or an internal cash ledger. This avoids money-transmitter licensing.
+- **The platform holding customer money itself.** Funds sit with Stripe, never in a Via-Protege bank account or an internal cash ledger. This avoids money-transmitter licensing.
 - **A trade settling on a card that isn't physically in the vault.**
 - **Auto-buy spending money the buyer didn't authorize.** Every automatic purchase must be covered by an explicit, capped authorization the buyer gave.
 - **A grading or trading bug that weakens Dorothy's security product.** They are separate apps with separate data.
